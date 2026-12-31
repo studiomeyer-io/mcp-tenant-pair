@@ -64,10 +64,10 @@ const shared = await tp.getSharedState(pairId);
 ### CLI
 
 ```sh
-npx mcp-tenant-pair-cli pair create --member-id alice
-npx mcp-tenant-pair-cli pair invite --pair-id <id> --member-id alice
-npx mcp-tenant-pair-cli state set --pair-id <id> --member-id alice --key tonight --value pizza
-npx mcp-tenant-pair-cli state get --pair-id <id>
+npx mcp-tenant-pair-cli pair create --member alice
+npx mcp-tenant-pair-cli pair invite --pair <id> --by alice
+npx mcp-tenant-pair-cli state set --pair <id> --by alice --key tonight --value '"pizza"'
+npx mcp-tenant-pair-cli state get --pair <id>
 ```
 
 ### Demo MCP server

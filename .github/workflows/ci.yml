@@ -116,10 +116,12 @@ jobs:
       - name: Install and use all three the way a consumer would
         # Jedes Paket wird ueber seinen ECHTEN Einstiegspunkt geprueft, nicht nur
         # installiert: lib ueber die Exporte, cli ueber --help, demo als
-        # stdio-Server mit geschlossenem stdin. Die Binaries werden direkt
-        # aufgerufen und nicht ueber npx: npx lieferte im lokalen Vorlauf still
-        # eine leere Ausgabe mit exit 0, ein Test darauf waere immer gruen
-        # gewesen. Gegenprobe gefahren: ein kaputter Import faellt mit exit 1 auf.
+        # stdio-Server mit geschlossenem stdin. Beide laufen ueber den Link in
+        # node_modules/.bin, also so, wie npx und jeder MCP-Client sie startet.
+        # Bis 0.1.3 rief dieser Schritt die Dateien direkt auf, weil npx "still
+        # eine leere Ausgabe mit exit 0" lieferte. Genau das war der Fehler: die
+        # Pakete taten beim Nutzer nichts. Die Ausgabe wird unten geprueft, eine
+        # leere faellt also auf.
         run: |
           set -euo pipefail
           node --version
@@ -162,7 +164,7 @@ jobs:
           "
 
           echo "--- 3/4 cli: einen ECHTEN Befehl, nicht nur --help ---"
-          ausgabe=$(node node_modules/mcp-tenant-pair-cli/dist/cli.js --db /tmp/smoke.sqlite pair create --member alice)
+          ausgabe=$(node_modules/.bin/mcp-tenant-pair-cli --db /tmp/smoke.sqlite pair create --member alice)
           case "$ausgabe" in
             *pairId*) echo "ok, pair create lieferte eine pairId" ;;
             *) echo "FEHLER: pair create lief durch, lieferte aber keine pairId"; echo "$ausgabe"; exit 1 ;;
@@ -175,7 +177,7 @@ jobs:
             '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"consumer-contract","version":"1"}}}' \
             '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
             '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"create_pair","arguments":{"creatorMemberId":"alice"}}}' \
-            | timeout 60 node node_modules/mcp-tenant-pair-demo/dist/server.js > /tmp/mcp-out.txt
+            | timeout 60 node_modules/.bin/mcp-tenant-pair-demo > /tmp/mcp-out.txt
           node -e "
             const zeilen = require('fs').readFileSync('/tmp/mcp-out.txt','utf8').split('\n');
             let treffer = null;
