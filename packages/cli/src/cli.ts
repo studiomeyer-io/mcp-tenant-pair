@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Command } from "commander";
 import { SqliteTenantStore, TenantPair } from "mcp-tenant-pair";
+import { isMainModule } from "./is-main.js";
 
 interface PkgShape {
   name: string;
@@ -194,8 +195,7 @@ export function buildProgram(): Command {
   return program;
 }
 
-const isDirectRun = import.meta.url === `file://${process.argv[1]}`;
-if (isDirectRun) {
+if (isMainModule(import.meta.url)) {
   const program = buildProgram();
   program.parseAsync(process.argv).catch((err: unknown) => {
     const message = err instanceof Error ? err.message : String(err);

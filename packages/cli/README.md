@@ -13,27 +13,27 @@ npx mcp-tenant-pair-cli --help
 ## Subcommands
 
 ```
-pair create        --member-id <id> [--display-name <name>] [--db <path>]
-pair invite        --pair-id <id> --member-id <id> [--ttl <seconds>] [--db <path>]
-pair list-members  --pair-id <id> [--db <path>]
-member set-pref    --pair-id <id> --member-id <id> --key <k> --value <json> [--db <path>]
-state get          --pair-id <id> [--namespace <ns>] [--db <path>]
-state set          --pair-id <id> --member-id <id> --key <k> --value <json> [--namespace <ns>] [--db <path>]
-conflict list      --pair-id <id> [--namespace <ns>] [--db <path>]
-conflict resolve   --pair-id <id> [--namespace <ns>] [--db <path>]
+pair create        --member <id> [--name <displayName>]
+pair invite        --pair <id> --by <memberId> [--ttl <seconds>]
+pair list-members  --pair <id>
+member set-pref    --pair <id> --member <id> --key <k> --value <json>
+state get          --pair <id> [--namespace <ns>]
+state set          --pair <id> --by <memberId> --key <k> --value <json> [--namespace <ns>]
+conflict list      --pair <id> [--namespace <ns>]
+conflict resolve   --pair <id> [--namespace <ns>]
 ```
 
-`--db` defaults to `./tenant-pair.sqlite` in the current working directory.
+`--db <path>` works with every command and defaults to `./tenant-pair.sqlite` in the current working directory.
 
 `--value` accepts JSON. Strings must be quoted: `--value '"pizza"'`. Numbers and arrays unquoted: `--value 42`, `--value '[1,2,3]'`.
 
 ## Example
 
 ```sh
-mcp-tenant-pair-cli pair create --member-id alice
+mcp-tenant-pair-cli pair create --member alice
 # {"pairId":"...","inviteToken":"...","expiresAt":"..."}
-mcp-tenant-pair-cli state set --pair-id <id> --member-id alice --key tonight --value '"pizza"'
-mcp-tenant-pair-cli state get --pair-id <id>
+mcp-tenant-pair-cli state set --pair <id> --by alice --key tonight --value '"pizza"'
+mcp-tenant-pair-cli state get --pair <id>
 ```
 
 ## License

@@ -1,6 +1,6 @@
 {
   "name": "mcp-tenant-pair-monorepo",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Foundation library + reference MCP server for multi-user tenancy in consumer MCP servers",
   "license": "MIT",

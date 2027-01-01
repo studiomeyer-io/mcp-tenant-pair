@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] - 2027-01-01
+
+### Fixed
+
+- `mcp-tenant-pair-cli` and `mcp-tenant-pair-demo` work through `npx`, a global install and MCP clients. Both exited without output whenever they were started through the link npm creates, or from a path with a space in it.
+- The CLI examples in the two READMEs use the options the CLI has: `--member`, `--pair`, `--by`, and a JSON value for `--value`.
+
 ## [0.1.3] - 2026-11-01
 
 

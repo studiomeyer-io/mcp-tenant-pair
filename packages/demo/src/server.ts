@@ -10,6 +10,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { SqliteTenantStore, TenantPair, TenantPairError } from "mcp-tenant-pair";
+import { isMainModule } from "./is-main.js";
 import { tools } from "./tools.js";
 
 interface PackageJsonShape {
@@ -116,8 +117,7 @@ async function main(): Promise<void> {
   await server.connect(transport);
 }
 
-const isDirectRun = import.meta.url === `file://${process.argv[1]}`;
-if (isDirectRun) {
+if (isMainModule(import.meta.url)) {
   main().catch((err: unknown) => {
     const message = err instanceof Error ? err.message : String(err);
     process.stderr.write(`mcp-tenant-pair-demo fatal: ${message}\n`);
